@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/darkBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="40dp">
+
+        <!-- BANNER -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/logo_jisw"/>
+
+        <!-- TITULO -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Perfil Vendedor"
+            android:textColor="@color/textWhite"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_margin="18dp"/>
+
+        <!-- CARD -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp"
+            app:cardCornerRadius="20dp"
+            app:cardBackgroundColor="@color/cardBackground">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- NOMBRE -->
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Nombre"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="@color/accentCyan">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtNombreSeller"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Carlos"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- APELLIDO -->
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Apellido"
+                    android:layout_marginTop="14dp"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="@color/accentCyan">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtApellidoSeller"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Martinez"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- TELEFONO -->
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Telefono"
+                    android:layout_marginTop="14dp"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="@color/accentCyan">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtTelefonoSeller"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="3001234567"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- CORREO -->
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Correo"
+                    android:layout_marginTop="14dp"
+                    app:boxBackgroundMode="outline"
+                    app:boxStrokeColor="@color/accentCyan">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtCorreoSeller"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="vendedor@jisw.com"
+                        android:enabled="false"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- BOTON GUARDAR -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGuardarSeller"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Guardar Cambios"
+                    android:textStyle="bold"
+                    android:layout_marginTop="22dp"
+                    app:backgroundTint="@color/accentCyan"/>
+
+                <!-- PASSWORD -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPasswordSeller"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Cambiar Contraseña"
+                    android:textStyle="bold"
+                    android:layout_marginTop="14dp"
+                    app:backgroundTint="@color/accentCyan"/>
+
+                <!-- CERRAR SESION -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCerrarSesionSeller"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Cerrar Sesion"
+                    android:textStyle="bold"
+                    android:layout_marginTop="14dp"
+                    app:backgroundTint="@android:color/holo_red_dark"/>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

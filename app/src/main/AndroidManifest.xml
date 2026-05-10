@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:label="JisW Technology"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.JisWTechnology">
+
+        <activity
+            android:name=".activities.RecuperarPasswordActivity"/>
+
+        <activity
+            android:name=".ProductDetailActivity"/>
+
+        <activity
+            android:name=".activities.MainActivity"/>
+
+        <activity android:name=".PaymentActivity"/>
+
+        <activity
+            android:name=".activities.AdminDashboardActivity"/>
+
+        <activity
+            android:name=".activities.SellerDashboardActivity"/>
+
+        <activity
+            android:name=".activities.LoginActivity"
+            android:exported="true">
+
+            <intent-filter>
+
+                <action
+                    android:name=
+                        "android.intent.action.MAIN"/>
+
+                <category
+                    android:name=
+                        "android.intent.category.LAUNCHER"/>
+
+            </intent-filter>
+
+
+        </activity>
+
+    </application>
+
+</manifest>

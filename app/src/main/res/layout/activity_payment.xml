@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/darkBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="30dp">
+
+        <!-- BANNER -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/logo_jisw"/>
+
+        <!-- TITULO -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pasarela de Pago"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="@color/textWhite"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"/>
+
+        <!-- CARD -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="18dp"
+            app:cardCornerRadius="22dp"
+            app:cardBackgroundColor="@color/cardBackground">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- TOTAL -->
+
+                <TextView
+                    android:id="@+id/txtTotalPago"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TOTAL A PAGAR"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/accentCyan"
+                    android:layout_marginBottom="24dp"/>
+
+                <!-- NOMBRE -->
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:boxBackgroundMode="filled"
+                    app:boxBackgroundColor="@color/darkBackground"
+                    app:hintTextColor="@color/textGray">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtNombreTitular"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Nombre del titular"
+                        android:textColor="@color/textWhite"
+                        android:textColorHint="@color/textGray"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- TARJETA -->
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    app:boxBackgroundMode="filled"
+                    app:boxBackgroundColor="@color/darkBackground">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtNumeroTarjeta"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Numero de tarjeta"
+                        android:inputType="number"
+                        android:maxLength="16"
+                        android:textColor="@color/textWhite"
+                        android:textColorHint="@color/textGray"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- FECHA -->
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    app:boxBackgroundMode="filled"
+                    app:boxBackgroundColor="@color/darkBackground">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtFecha"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="MM/AA"
+                        android:textColor="@color/textWhite"
+                        android:textColorHint="@color/textGray"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- CVV -->
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    app:boxBackgroundMode="filled"
+                    app:boxBackgroundColor="@color/darkBackground">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtCVV"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="CVV"
+                        android:inputType="numberPassword"
+                        android:maxLength="3"
+                        android:textColor="@color/textWhite"
+                        android:textColorHint="@color/textGray"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- BOTON -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPagar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Pagar Ahora"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="28dp"
+                    android:padding="14dp"
+                    app:backgroundTint="@color/accentCyan"/>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

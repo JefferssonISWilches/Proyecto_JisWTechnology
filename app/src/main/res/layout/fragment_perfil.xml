@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/darkBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="30dp">
+
+        <!-- BANNER -->
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/logo_jisw"/>
+
+        <!-- TITULO -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mi Perfil"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="@color/textWhite"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"/>
+
+        <!-- CARD DATOS -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="18dp"
+            app:cardCornerRadius="20dp"
+            app:cardBackgroundColor="@color/cardBackground">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Informacion Personal"
+                    android:textColor="@color/accentCyan"
+                    android:textSize="22sp"
+                    android:textStyle="bold"/>
+
+                <!-- NOMBRE -->
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nombre"
+                    android:textColor="@color/textGray"
+                    android:layout_marginTop="20dp"/>
+
+                <EditText
+                    android:id="@+id/edtNombre"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Jeffersson"
+                    android:textColor="@color/textWhite"
+                    android:backgroundTint="@color/accentCyan"/>
+
+                <!-- APELLIDO -->
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Apellido"
+                    android:textColor="@color/textGray"
+                    android:layout_marginTop="14dp"/>
+
+                <EditText
+                    android:id="@+id/edtApellido"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Wilches"
+                    android:textColor="@color/textWhite"
+                    android:backgroundTint="@color/accentCyan"/>
+
+                <!-- CORREO -->
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Correo"
+                    android:textColor="@color/textGray"
+                    android:layout_marginTop="14dp"/>
+
+                <EditText
+                    android:id="@+id/edtCorreo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="usuario@jisw.com"
+                    android:textColor="@color/textWhite"
+                    android:enabled="false"
+                    android:focusable="false"
+                    android:clickable="false"
+                    android:backgroundTint="@color/accentCyan"/>
+
+
+                <!-- TELEFONO -->
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Telefono"
+                    android:textColor="@color/textGray"
+                    android:layout_marginTop="14dp"/>
+
+                <EditText
+                    android:id="@+id/edtTelefono"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="3001234567"
+                    android:inputType="phone"
+                    android:textColor="@color/textWhite"
+                    android:backgroundTint="@color/accentCyan"/>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- CAMBIAR CONTRASEÑA -->
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp"
+            android:layout_marginTop="4dp"
+            app:cardCornerRadius="20dp"
+            app:cardBackgroundColor="@color/cardBackground">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Cambiar Contraseña"
+                    android:textColor="@color/accentCyan"
+                    android:textSize="22sp"
+                    android:textStyle="bold"/>
+
+                <!-- ACTUAL -->
+
+                <EditText
+                    android:id="@+id/edtPasswordActual"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Contraseña actual"
+                    android:inputType="textPassword"
+                    android:textColor="@color/textWhite"
+                    android:textColorHint="@color/textGray"
+                    android:backgroundTint="@color/accentCyan"
+                    android:layout_marginTop="20dp"/>
+
+                <!-- NUEVA -->
+
+                <EditText
+                    android:id="@+id/edtPasswordNueva"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Nueva contraseña"
+                    android:inputType="textPassword"
+                    android:textColor="@color/textWhite"
+                    android:textColorHint="@color/textGray"
+                    android:backgroundTint="@color/accentCyan"
+                    android:layout_marginTop="14dp"/>
+
+                <!-- CONFIRMAR -->
+
+                <EditText
+                    android:id="@+id/edtPasswordConfirmar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Confirmar contraseña"
+                    android:inputType="textPassword"
+                    android:textColor="@color/textWhite"
+                    android:textColorHint="@color/textGray"
+                    android:backgroundTint="@color/accentCyan"
+                    android:layout_marginTop="14dp"/>
+
+                <!-- BOTON -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGuardarPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Actualizar Contraseña"
+                    android:textStyle="bold"
+                    android:layout_marginTop="24dp"
+                    app:backgroundTint="@color/accentCyan"/>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- CERRAR SESION -->
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCerrarSesion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cerrar Sesion"
+            android:textStyle="bold"
+            android:layout_margin="18dp"
+            android:padding="14dp"
+            app:backgroundTint="@android:color/holo_red_dark"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGuardarPerfil"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Guardar Cambios"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp"
+            app:backgroundTint="@color/accentCyan"/>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

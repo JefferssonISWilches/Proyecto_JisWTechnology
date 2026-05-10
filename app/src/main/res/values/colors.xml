@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="primaryBlue">#0A84FF</color>
+    <color name="accentCyan">#00C2FF</color>
+
+    <color name="textGray">#B0B0B0</color>
+
+    <color name="darkBackground">#0D1117</color>
+    <color name="cardBackground">#161B22</color>
+
+    <color name="textWhite">#FFFFFF</color>
+    <color name="softGray">#B3B3B3</color>
+
+    <color name="successGreen">#30D158</color>
+    <color name="dangerRed">#FF453A</color>
+
+</resources>
