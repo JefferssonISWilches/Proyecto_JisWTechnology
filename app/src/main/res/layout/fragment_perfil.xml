@@ -233,6 +233,18 @@
             android:layout_marginTop="24dp"
             app:backgroundTint="@color/accentCyan"/>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnMisPedidos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mis Pedidos"
+            android:textStyle="bold"
+            android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp"
+            android:layout_marginTop="14dp"
+            android:padding="14dp"
+            app:backgroundTint="@color/primaryBlue"/>
+
     </LinearLayout>
 
 </androidx.core.widget.NestedScrollView>

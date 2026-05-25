@@ -65,18 +65,20 @@ public class SellerProductosFragment extends Fragment {
 
         productList.add(
                 new Product(
+                        "1",
                         "RTX 4070 SUPER",
                         "$3.499.900",
                         "Tarjeta grafica gamer",
-                        R.drawable.rtx4070
+                        "android.resource://com.jiswtechnology/" + R.drawable.rtx4070
                 ));
 
         productList.add(
                 new Product(
+                        "2",
                         "Intel Core i9",
                         "$2.799.900",
                         "Procesador alto rendimiento",
-                        R.drawable.i9
+                        "android.resource://com.jiswtechnology/" + R.drawable.i9
                 ));
 
         adapter =
@@ -209,39 +211,56 @@ public class SellerProductosFragment extends Fragment {
                         return;
                     }
 
-                    int imagen = R.drawable.rtx4070;
+                    // IMAGEN URI
+
+                    String imagenUri = "";
 
                     switch (
                             spinnerImagen
                                     .getSelectedItemPosition()) {
 
                         case 0:
-                            imagen =
-                                    R.drawable.rtx4070;
+
+                            imagenUri =
+                                    "android.resource://com.jiswtechnology/"
+                                            + R.drawable.rtx4070;
+
                             break;
 
                         case 1:
-                            imagen =
-                                    R.drawable.i9;
+
+                            imagenUri =
+                                    "android.resource://com.jiswtechnology/"
+                                            + R.drawable.i9;
+
                             break;
 
                         case 2:
-                            imagen =
-                                    R.drawable.ram;
+
+                            imagenUri =
+                                    "android.resource://com.jiswtechnology/"
+                                            + R.drawable.ram;
+
                             break;
 
                         case 3:
-                            imagen =
-                                    R.drawable.ssd;
+
+                            imagenUri =
+                                    "android.resource://com.jiswtechnology/"
+                                            + R.drawable.ssd;
+
                             break;
                     }
 
+                    // CREAR PRODUCTO
+
                     Product product =
                             new Product(
+                                    String.valueOf(productList.size() + 1),
                                     nombre,
                                     precio,
                                     descripcion,
-                                    imagen
+                                    imagenUri
                             );
 
                     productList.add(product);

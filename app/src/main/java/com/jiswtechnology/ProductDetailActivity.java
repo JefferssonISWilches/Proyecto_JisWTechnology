@@ -71,10 +71,11 @@ public class ProductDetailActivity extends AppCompatActivity {
 
             Product product =
                     new Product(
+                            "1",
                             nombre,
                             precio,
                             descripcion,
-                            imagen
+                            "android.resource://com.jiswtechnology/" + imagen
                     );
 
             CartManager.addProduct(product);

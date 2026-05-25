@@ -13,6 +13,9 @@ import android.widget.ArrayAdapter;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.bumptech.glide.Glide;
+import android.net.Uri;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -71,8 +74,9 @@ public class ProductAdminAdapter
         holder.txtDescripcion.setText(
                 product.getDescripcion());
 
-        holder.imgProducto.setImageResource(
-                product.getImagen());
+        Glide.with(context)
+                .load(Uri.parse(product.getImagen()))
+                .into(holder.imgProducto);
 
         // EDITAR
 
@@ -265,7 +269,9 @@ public class ProductAdminAdapter
                                     .getText()
                                     .toString());
 
-                    // CAMBIAR IMAGEN
+                    // IMAGEN URI
+
+                    String imagenUri = "";
 
                     int imagenSeleccionada =
                             spinnerImagen.getSelectedItemPosition();
@@ -273,25 +279,39 @@ public class ProductAdminAdapter
                     switch (imagenSeleccionada) {
 
                         case 0:
-                            product.setImagen(
-                                    R.drawable.rtx4070);
+
+                            imagenUri =
+                                    "android.resource://com.jiswtechnology/"
+                                            + R.drawable.rtx4070;
+
                             break;
 
                         case 1:
-                            product.setImagen(
-                                    R.drawable.i9);
+
+                            imagenUri =
+                                    "android.resource://com.jiswtechnology/"
+                                            + R.drawable.i9;
+
                             break;
 
                         case 2:
-                            product.setImagen(
-                                    R.drawable.ram);
+
+                            imagenUri =
+                                    "android.resource://com.jiswtechnology/"
+                                            + R.drawable.ram;
+
                             break;
 
                         case 3:
-                            product.setImagen(
-                                    R.drawable.ssd);
+
+                            imagenUri =
+                                    "android.resource://com.jiswtechnology/"
+                                            + R.drawable.ssd;
+
                             break;
                     }
+
+                    product.setImagen(imagenUri);
 
                     notifyItemChanged(position);
 

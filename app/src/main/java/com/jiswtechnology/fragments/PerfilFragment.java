@@ -8,12 +8,15 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.Toast;
-
+import com.jiswtechnology.activities.PedidosActivity;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.button.MaterialButton;
+
+import com.google.firebase.auth.FirebaseAuth;
+
 import com.jiswtechnology.activities.LoginActivity;
 import com.jiswtechnology.R;
 
@@ -26,7 +29,12 @@ public class PerfilFragment extends Fragment {
     MaterialButton btnGuardarPassword;
 
     MaterialButton btnGuardarPerfil;
+
     MaterialButton btnCerrarSesion;
+
+    MaterialButton btnMisPedidos;
+
+    FirebaseAuth mAuth;
 
     @Nullable
     @Override
@@ -40,6 +48,12 @@ public class PerfilFragment extends Fragment {
                 container,
                 false
         );
+
+        // FIREBASE
+
+        mAuth = FirebaseAuth.getInstance();
+
+        // COMPONENTES
 
         edtPasswordActual =
                 view.findViewById(R.id.edtPasswordActual);
@@ -58,6 +72,11 @@ public class PerfilFragment extends Fragment {
 
         btnCerrarSesion =
                 view.findViewById(R.id.btnCerrarSesion);
+
+        btnMisPedidos =
+                view.findViewById(R.id.btnMisPedidos);
+
+        // GUARDAR PERFIL
 
         btnGuardarPerfil.setOnClickListener(v -> {
 
@@ -123,20 +142,57 @@ public class PerfilFragment extends Fragment {
             ).show();
 
             edtPasswordActual.setText("");
+
             edtPasswordNueva.setText("");
+
             edtPasswordConfirmar.setText("");
         });
 
-        // CERRAR SESION
+        // ====================================
+        // CERRAR SESION FIREBASE
+        // ====================================
 
         btnCerrarSesion.setOnClickListener(v -> {
 
+            // LOGOUT FIREBASE
+
+            mAuth.signOut();
+
+            Toast.makeText(
+                    getContext(),
+                    "Sesión cerrada",
+                    Toast.LENGTH_SHORT
+            ).show();
+
             Intent intent =
-                    new Intent(getActivity(), LoginActivity.class);
+                    new Intent(
+                            getActivity(),
+                            LoginActivity.class
+                    );
+
+            // LIMPIAR PILA
+
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK
+                            | Intent.FLAG_ACTIVITY_CLEAR_TASK
+            );
 
             startActivity(intent);
 
             requireActivity().finish();
+        });
+
+        // MIS PEDIDOS
+
+        btnMisPedidos.setOnClickListener(v -> {
+
+            Intent intent =
+                    new Intent(
+                            getActivity(),
+                            PedidosActivity.class
+                    );
+
+            startActivity(intent);
         });
 
         return view;

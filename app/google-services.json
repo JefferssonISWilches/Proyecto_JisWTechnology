@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "73402566555",
+    "project_id": "jiswtechnology",
+    "storage_bucket": "jiswtechnology.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:73402566555:android:e92ee376988fb70fab033e",
+        "android_client_info": {
+          "package_name": "com.jiswtechnology"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA9ol5elKlfcCOx7Z0eCXM-EYpi7ifoUmY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

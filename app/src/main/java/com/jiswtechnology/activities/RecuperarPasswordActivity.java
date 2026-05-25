@@ -10,6 +10,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
+
+import com.google.firebase.auth.FirebaseAuth;
+
 import com.jiswtechnology.R;
 
 public class RecuperarPasswordActivity
@@ -21,11 +24,21 @@ public class RecuperarPasswordActivity
 
     TextView txtVolver;
 
+    FirebaseAuth mAuth;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
+
         setContentView(
                 R.layout.activity_recuperar_password);
+
+        // FIREBASE
+
+        mAuth = FirebaseAuth.getInstance();
+
+        // COMPONENTES
 
         edtCorreo =
                 findViewById(R.id.edtCorreoRecuperacion);
@@ -36,7 +49,14 @@ public class RecuperarPasswordActivity
         txtVolver =
                 findViewById(R.id.txtVolverLogin);
 
-        btnEnviar.setOnClickListener(v -> validarCorreo());
+        // BOTON ENVIAR
+
+        btnEnviar.setOnClickListener(v -> {
+
+            recuperarPassword();
+        });
+
+        // VOLVER LOGIN
 
         txtVolver.setOnClickListener(v -> {
 
@@ -52,31 +72,58 @@ public class RecuperarPasswordActivity
         });
     }
 
-    private void validarCorreo() {
+    // =====================================
+    // RECUPERAR PASSWORD
+    // =====================================
+
+    private void recuperarPassword() {
 
         String correo =
                 edtCorreo.getText().toString().trim();
 
+        // VALIDAR VACIO
+
         if (correo.isEmpty()) {
 
-            edtCorreo.setError("Ingrese un correo");
+            edtCorreo.setError(
+                    "Ingrese un correo");
 
             return;
         }
+
+        // VALIDAR EMAIL
 
         if (!Patterns.EMAIL_ADDRESS
                 .matcher(correo)
                 .matches()) {
 
-            edtCorreo.setError("Correo inválido");
+            edtCorreo.setError(
+                    "Correo inválido");
 
             return;
         }
 
-        Toast.makeText(
-                this,
-                "Enlace enviado correctamente",
-                Toast.LENGTH_LONG
-        ).show();
+        // FIREBASE RESET PASSWORD
+
+        mAuth.sendPasswordResetEmail(correo)
+                .addOnCompleteListener(task -> {
+
+                    if (task.isSuccessful()) {
+
+                        Toast.makeText(
+                                this,
+                                "Correo de recuperación enviado",
+                                Toast.LENGTH_LONG
+                        ).show();
+
+                    } else {
+
+                        Toast.makeText(
+                                this,
+                                "No se pudo enviar el correo",
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                });
     }
 }

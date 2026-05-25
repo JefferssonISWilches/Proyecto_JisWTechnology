@@ -67,6 +67,17 @@
             android:layout_marginTop="28dp"
             android:backgroundTint="@color/primaryBlue"/>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBiometrico"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ingresar con huella"
+            android:textColor="@color/textWhite"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/accentCyan"
+            app:icon="@android:drawable/ic_lock_idle_lock"
+            app:iconTint="@color/textWhite"/>
+
         <TextView
             android:id="@+id/txtRecuperarPassword"
             android:layout_width="wrap_content"
@@ -76,6 +87,15 @@
             android:textStyle="bold"
             android:layout_gravity="center"
             android:layout_marginTop="18dp"/>
+        <TextView
+            android:id="@+id/txtRegistrarse"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="¿No tienes cuenta? Registrarse"
+            android:textColor="@color/textWhite"
+            android:textStyle="bold"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"/>
 
     </LinearLayout>
 

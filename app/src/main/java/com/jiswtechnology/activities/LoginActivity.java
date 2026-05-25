@@ -13,101 +13,78 @@ import androidx.core.content.ContextCompat;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
+
 import com.jiswtechnology.R;
 
 import java.util.concurrent.Executor;
 
 public class LoginActivity extends AppCompatActivity {
 
-    TextInputEditText edtCorreo, edtPassword;
+    TextInputEditText edtCorreo;
+    TextInputEditText edtPassword;
 
     MaterialButton btnLogin;
+    MaterialButton btnBiometrico;
 
     TextView txtRecuperarPassword;
+    TextView txtRegistrarse;
+
+    FirebaseAuth mAuth;
+
+    FirebaseFirestore firestore;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_login);
 
-        edtCorreo = findViewById(R.id.edtCorreo);
+        // FIREBASE
 
-        edtPassword = findViewById(R.id.edtPassword);
+        mAuth = FirebaseAuth.getInstance();
 
-        btnLogin = findViewById(R.id.btnLogin);
+        firestore = FirebaseFirestore.getInstance();
+
+        // COMPONENTES
+
+        edtCorreo =
+                findViewById(R.id.edtCorreo);
+
+        edtPassword =
+                findViewById(R.id.edtPassword);
+
+        btnLogin =
+                findViewById(R.id.btnLogin);
+
+        btnBiometrico =
+                findViewById(R.id.btnBiometrico);
 
         txtRecuperarPassword =
                 findViewById(R.id.txtRecuperarPassword);
 
+        txtRegistrarse =
+                findViewById(R.id.txtRegistrarse);
+
+        // LOGIN NORMAL
+
         btnLogin.setOnClickListener(v -> {
 
-            String correo =
-                    edtCorreo.getText().toString().trim();
-
-            String password =
-                    edtPassword.getText().toString().trim();
-
-            // VALIDAR CAMPOS
-
-            if (correo.isEmpty() || password.isEmpty()) {
-
-                Toast.makeText(
-                        this,
-                        "Completa todos los campos",
-                        Toast.LENGTH_SHORT
-                ).show();
-
-                return;
-            }
-
-            // ADMIN
-
-            if (correo.equals("admin@jisw.com")
-                    && password.equals("admin123")) {
-
-                Intent intent =
-                        new Intent(
-                                LoginActivity.this,
-                                AdminDashboardActivity.class
-                        );
-
-                startActivity(intent);
-
-                finish();
-
-                return;
-            }
-
-            // VENDEDOR
-
-            if (correo.equals("vendedor@jisw.com")
-                    && password.equals("vendedor123")) {
-
-                Intent intent =
-                        new Intent(
-                                LoginActivity.this,
-                                SellerDashboardActivity.class
-                        );
-
-                startActivity(intent);
-
-                finish();
-
-                return;
-            }
-
-            // COMPRADOR
-
-            Intent intent =
-                    new Intent(
-                            LoginActivity.this,
-                            MainActivity.class
-                    );
-
-            startActivity(intent);
-
-            finish();
+            loginFirebase();
         });
+
+        // LOGIN BIOMETRICO
+
+        btnBiometrico.setOnClickListener(v -> {
+
+            biometricLogin();
+        });
+
+        // RECUPERAR PASSWORD
 
         txtRecuperarPassword.setOnClickListener(v -> {
 
@@ -120,10 +97,25 @@ public class LoginActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        biometricLogin();
+        // REGISTRO
+
+        txtRegistrarse.setOnClickListener(v -> {
+
+            Intent intent =
+                    new Intent(
+                            LoginActivity.this,
+                            RegisterActivity.class
+                    );
+
+            startActivity(intent);
+        });
     }
 
-    private void login() {
+    // ====================================
+    // LOGIN FIREBASE
+    // ====================================
+
+    private void loginFirebase() {
 
         String correo =
                 edtCorreo.getText().toString().trim();
@@ -131,27 +123,51 @@ public class LoginActivity extends AppCompatActivity {
         String password =
                 edtPassword.getText().toString().trim();
 
-        if (correo.isEmpty() || password.isEmpty()) {
+        // VALIDAR
+
+        if (correo.isEmpty()
+                || password.isEmpty()) {
 
             Toast.makeText(
                     this,
-                    "Complete todos los campos",
+                    "Completa todos los campos",
                     Toast.LENGTH_SHORT
             ).show();
 
             return;
         }
 
-        Intent intent =
-                new Intent(
-                        LoginActivity.this,
-                        MainActivity.class
-                );
+        // LOGIN
 
-        startActivity(intent);
+        mAuth.signInWithEmailAndPassword(
+                correo,
+                password
+        ).addOnCompleteListener(task -> {
 
-        finish();
+            if (task.isSuccessful()) {
+
+                FirebaseUser user =
+                        mAuth.getCurrentUser();
+
+                if (user != null) {
+
+                    abrirDashboardSegunRol(user);
+                }
+
+            } else {
+
+                Toast.makeText(
+                        this,
+                        "Correo o contraseña incorrectos",
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
+        });
     }
+
+    // ====================================
+    // BIOMETRIA
+    // ====================================
 
     private void biometricLogin() {
 
@@ -180,9 +196,25 @@ public class LoginActivity extends AppCompatActivity {
 
                                     Toast.makeText(
                                             LoginActivity.this,
-                                            "Autenticación exitosa",
+                                            "Autenticación biométrica exitosa",
                                             Toast.LENGTH_SHORT
                                     ).show();
+
+                                    FirebaseUser currentUser =
+                                            mAuth.getCurrentUser();
+
+                                    if (currentUser != null) {
+
+                                        abrirDashboardSegunRol(currentUser);
+
+                                    } else {
+
+                                        Toast.makeText(
+                                                LoginActivity.this,
+                                                "Primero inicia sesión normalmente",
+                                                Toast.LENGTH_LONG
+                                        ).show();
+                                    }
                                 }
                             });
 
@@ -194,6 +226,75 @@ public class LoginActivity extends AppCompatActivity {
                             .build();
 
             biometricPrompt.authenticate(promptInfo);
+
+        } else {
+
+            Toast.makeText(
+                    this,
+                    "Biometría no disponible",
+                    Toast.LENGTH_SHORT
+            ).show();
         }
+    }
+
+    // ====================================
+    // ABRIR DASHBOARD SEGUN ROL
+    // ====================================
+
+    private void abrirDashboardSegunRol(
+            FirebaseUser user) {
+
+        firestore.collection("usuarios")
+                .document(user.getUid())
+                .get()
+                .addOnSuccessListener(documentSnapshot -> {
+
+                    if (documentSnapshot.exists()) {
+
+                        String rol =
+                                documentSnapshot.getString("rol");
+
+                        // ADMIN
+
+                        if ("admin".equals(rol)) {
+
+                            startActivity(
+                                    new Intent(
+                                            LoginActivity.this,
+                                            AdminDashboardActivity.class
+                                    ));
+
+                            // VENDEDOR
+
+                        } else if ("vendedor".equals(rol)) {
+
+                            startActivity(
+                                    new Intent(
+                                            LoginActivity.this,
+                                            SellerDashboardActivity.class
+                                    ));
+
+                            // COMPRADOR
+
+                        } else {
+
+                            startActivity(
+                                    new Intent(
+                                            LoginActivity.this,
+                                            MainActivity.class
+                                    ));
+                        }
+
+                        finish();
+
+                    } else {
+
+                        Toast.makeText(
+                                this,
+                                "Usuario sin rol",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                });
     }
 }

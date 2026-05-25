@@ -17,6 +17,10 @@ import com.jiswtechnology.R;
 import com.jiswtechnology.models.Product;
 import com.jiswtechnology.utils.CartManager;
 
+import android.net.Uri;
+
+import com.bumptech.glide.Glide;
+
 import java.util.List;
 
 public class ProductAdapter
@@ -52,7 +56,9 @@ public class ProductAdapter
 
         holder.txtPrecio.setText(product.getPrecio());
 
-        holder.imgProducto.setImageResource(product.getImagen());
+        Glide.with(holder.itemView.getContext())
+                .load(Uri.parse(product.getImagen()))
+                .into(holder.imgProducto);
 
         // ABRIR DETALLE DEL PRODUCTO
 

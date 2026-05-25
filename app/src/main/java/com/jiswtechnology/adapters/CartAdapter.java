@@ -1,5 +1,6 @@
 package com.jiswtechnology.adapters;
 
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.jiswtechnology.R;
 import com.jiswtechnology.models.Product;
 
@@ -25,6 +27,7 @@ public class CartAdapter
     OnCartChangeListener listener;
 
     public interface OnCartChangeListener {
+
         void onCartUpdated();
     }
 
@@ -56,7 +59,13 @@ public class CartAdapter
 
         Product product = cartList.get(position);
 
-        holder.imgCart.setImageResource(product.getImagen());
+        // IMAGEN
+
+        Glide.with(holder.itemView.getContext())
+                .load(Uri.parse(product.getImagen()))
+                .into(holder.imgCart);
+
+        // DATOS
 
         holder.txtNombre.setText(product.getNombre());
 
@@ -142,6 +151,7 @@ public class CartAdapter
                 btnMenos;
 
         public CartViewHolder(@NonNull View itemView) {
+
             super(itemView);
 
             imgCart =

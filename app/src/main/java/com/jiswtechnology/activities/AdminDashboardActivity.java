@@ -8,7 +8,7 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.jiswtechnology.R;
 import com.jiswtechnology.fragments.admin.AdminHomeFragment;
-import com.jiswtechnology.fragments.admin.AdminProductosFragment;
+import com.jiswtechnology.fragments.AdminProductosFragment;
 import com.jiswtechnology.fragments.admin.AdminReportesFragment;
 import com.jiswtechnology.fragments.admin.AdminUsuariosFragment;
 
